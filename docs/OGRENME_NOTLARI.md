@@ -205,3 +205,38 @@ Puan = 65 / 85 = %76,5   →   kritik ihlal var   →   BAŞARISIZ
 3. "İhlal ise en az bir kanıt" kuralını neden JSON Schema'ya yazmadık?
 4. Rubriğe yeni bir kriter eklersek hangi üç yeri güncellemeliyiz, ve unutursak hangi test bizi uyarır?
 5. Örnek çağrıda temsilci kart şifresini istemeseydi puan ve karar ne olurdu?
+
+---
+
+## CI — Sürekli entegrasyon (2026-12-15)
+
+### Kısaca
+Her yüklemede GitHub boş bir bilgisayar açıyor, projeyi sıfırdan derliyor ve bütün testleri çalıştırıyor.
+"Bende çalışıyor" sözünün yerine, herkesin görebildiği bir kanıt koyuyor.
+
+### İş akışı (`.github/workflows/ci.yml`)
+```
+kodu al → .NET kur → paketleri indir → derle → birim testler → Postgres + Redis başlat → entegrasyon testi
+```
+
+### Kararlar ve nedenleri
+- **Hızlı testler önce:** Birim testler altyapı istemez. Hata varsa konteynerleri beklemeden öğreniriz.
+- **CI, geliştirmedeki `docker-compose.yml` dosyasını kullanıyor:** Ayrı bir veritabanı tarifi yazsaydık iki ortam zamanla ayrışırdı.
+  pgvector'ü kuran SQL dosyası da bu sayede sınanıyor.
+- **`--wait`:** Konteynerin başlaması, veritabanının hazır olması demek değildir. Bu seçenek sağlık kontrolü geçene kadar bekler.
+  Böylece "bazen geçen bazen kalan" testler oluşmaz.
+- **`global.json`:** Kendi makinemiz ve CI aynı .NET SDK çizgisini kullanır.
+- **`permissions: contents: read`:** İş akışı depoya yazamaz. Ele geçirilen bir paketin yapabileceği zarar azalır.
+- **`concurrency`:** Arka arkaya yüklemede eski çalışma iptal edilir.
+
+### Ölçülen
+53 saniye: 32 birim testi (6 sn) ve 1 entegrasyon testi (0,5 sn), hepsi geçti.
+Geliştirme Windows'ta, CI Linux'ta. Türkçe harf dönüşümleri ve dosya yolları iki sistemde de çalışıyor.
+
+### Kendini test et
+1. CI yeşilse kodun hatasız olduğunu söyleyebilir miyiz? Neyi garanti eder, neyi etmez?
+2. `--wait` olmasaydı hangi test, neden ara sıra kalırdı?
+3. CI (sürekli entegrasyon) ile CD (sürekli yayın) arasındaki fark ne?
+
+### Alıştırma
+Yeni bir dalda `Puanlayici.cs` içindeki `>=` işaretini `>` yap, yükle ve pull request aç. CI'nın kırmızıya döndüğünü gör, günlükten hangi testin kaldığını bul, sonra PR'ı birleştirmeden kapat.
