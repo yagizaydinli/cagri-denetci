@@ -1,0 +1,55 @@
+# Yerel geliştirme altyapısı: uygulamanın dışındaki her şey burada.
+# Başlat:  docker compose up -d      Durdur: docker compose down
+# Not: Laptop RAM'i sınırlı (~10 GB), bu yüzden her servise bellek tavanı konuldu.
+
+name: cagri-denetci
+
+services:
+  postgres:
+    # pgvector eklentisi hazır gelen Postgres imajı (Adım 10'da vektör arama için)
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: cagri_denetci
+      POSTGRES_USER: cagri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyasinda POSTGRES_PASSWORD tanimli olmali}
+    ports:
+      - "5433:5432"          # 5432 makinedeki yerel Postgres'te dolu
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # ilk açılışta çalışan SQL'ler
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cagri -d cagri_denetci"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    # Adım 11'de iş kuyruğu (Redis Streams) olarak kullanılacak
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "96mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - redisdata:/data
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  aspire-dashboard:
+    # OpenTelemetry verisini (trace, log, metrik) gösteren hafif panel
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.5
+    environment:
+      # Yalnızca yerel geliştirme için: panel girişsiz açılır
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "18888:18888"   # panel arayüzü  -> http://localhost:18888
+      - "4317:18889"    # OTLP gRPC: uygulamalar telemetriyi buraya yollar
+    mem_limit: 256m
+
+volumes:
+  pgdata:
+  redisdata:

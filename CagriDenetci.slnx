@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/evals/">
+    <Project Path="evals/CagriDenetci.Evals/CagriDenetci.Evals.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/CagriDenetci.Api/CagriDenetci.Api.csproj" />
+    <Project Path="src/CagriDenetci.Core/CagriDenetci.Core.csproj" />
+    <Project Path="src/CagriDenetci.Infrastructure/CagriDenetci.Infrastructure.csproj" />
+    <Project Path="src/CagriDenetci.Worker/CagriDenetci.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CagriDenetci.Tests/CagriDenetci.Tests.csproj" />
+  </Folder>
+</Solution>

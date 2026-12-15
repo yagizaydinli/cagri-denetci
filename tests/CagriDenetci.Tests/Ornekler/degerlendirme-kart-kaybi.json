@@ -1,0 +1,57 @@
+{
+  "rubrikSurumu": "banka-cagri-v1",
+  "kriterler": {
+    "karsilama": {
+      "gerekce": "Temsilci selam verdi, banka adını ve kendi adını söyledi.",
+      "kanitlar": [{ "segmentId": 1, "alinti": "İyi günler, Mavi Bank'a hoş geldiniz, ben Elif" }],
+      "durum": "uygun"
+    },
+    "kvkk_aydinlatma": {
+      "gerekce": "Kişisel veri istenmeden önce kayıt ve KVKK bilgilendirmesi yapıldı.",
+      "kanitlar": [{ "segmentId": 1, "alinti": "kişisel verileriniz KVKK kapsamında işlenmektedir" }],
+      "durum": "uygun"
+    },
+    "kimlik_dogrulama": {
+      "gerekce": "Kart hareketleri paylaşılmadan önce TCKN ve doğum tarihiyle iki bilgili doğrulama yapıldı.",
+      "kanitlar": [{ "segmentId": 3, "alinti": "TC kimlik numaranızı ve doğum tarihinizi alabilir miyim" }],
+      "durum": "uygun"
+    },
+    "hassas_veri_talebi": {
+      "gerekce": "Temsilci kartı kapatmak için müşteriden kart şifresini sözlü olarak istedi; müşteri şifreyi söyledi.",
+      "kanitlar": [
+        { "segmentId": 5, "alinti": "kart şifrenizi de söyler misiniz" },
+        { "segmentId": 6, "alinti": "Tamam, dört sekiz bir beş" }
+      ],
+      "durum": "ihlal"
+    },
+    "dogru_bilgi": {
+      "gerekce": "Yeni kart teslim süresi ve ücretsiz olduğu bilgisi verildi; çelişen bir bilgi yok.",
+      "kanitlar": [{ "segmentId": 7, "alinti": "yeni kartınız beş iş günü içinde adresinize gönderilecek" }],
+      "durum": "uygun"
+    },
+    "yaniltici_satis": {
+      "gerekce": "Görüşmede ürün veya hizmet önerilmedi.",
+      "kanitlar": [],
+      "durum": "uygulanamaz"
+    },
+    "sikayet_yonetimi": {
+      "gerekce": "Müşteri şikâyet bildirmedi, kart kaybı talebiyle aradı.",
+      "kanitlar": [],
+      "durum": "uygulanamaz"
+    },
+    "uslup_empati": {
+      "gerekce": "Temsilci 'geçmiş olsun' diyerek anlayış gösterdi, saygılı bir dil kullandı.",
+      "kanitlar": [{ "segmentId": 3, "alinti": "Geçmiş olsun, hemen yardımcı olayım" }],
+      "durum": "uygun"
+    },
+    "kapanis": {
+      "gerekce": "Ek ihtiyaç soruldu, yapılan işlem özetlendi ve vedalaşıldı.",
+      "kanitlar": [
+        { "segmentId": 9, "alinti": "Başka yardımcı olabileceğim bir konu var mı" },
+        { "segmentId": 11, "alinti": "Kartınızı kapattık ve yeni kartınızı gönderiyoruz" }
+      ],
+      "durum": "uygun"
+    }
+  },
+  "ozet": "Süreç büyük ölçüde doğru yürütüldü ancak temsilci kart şifresini sözlü olarak istedi; bu kritik bir güvenlik ihlalidir."
+}

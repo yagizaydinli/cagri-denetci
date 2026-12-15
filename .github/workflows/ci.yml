@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# En az yetki: iş akışı kodu yalnızca okuyabilir.
+permissions:
+  contents: read
+
+# Aynı dala yeni commit gelirse eski çalışmayı iptal et.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore
+
+      # Uyarılar hata sayılır (Directory.Build.props), yani uyarılı kod buradan geçemez.
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      # Hızlı testler önce: altyapı gerektirmez, hata varsa erken haber verir.
+      - name: Unit tests
+        run: dotnet test --no-build -c Release --filter "Kategori!=Entegrasyon"
+
+      # Geliştirmede kullandığımız docker-compose dosyasının aynısı: pgvector kurulumu da böylece sınanır.
+      - name: Start Postgres and Redis
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait postgres redis
+
+      - name: Integration tests
+        run: dotnet test --no-build -c Release --filter "Kategori=Entegrasyon"
+
+      - name: Container logs
+        if: failure()
+        run: docker compose logs --tail 50

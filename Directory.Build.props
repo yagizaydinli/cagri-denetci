@@ -1,0 +1,14 @@
+<Project>
+  <!-- Tüm projelere uygulanan ortak derleme ayarları. Tek yerden yönetilir. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <!-- Uyarılar hata sayılır: null hatası gibi sorunlar "sonra bakarız"a kalmaz. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Public API'lerde XML yorumu zorunlu değil (CS1591 kapalı). -->
+    <NoWarn>$(NoWarn);CS1591;CA1848;CA2007</NoWarn>
+  </PropertyGroup>
+</Project>

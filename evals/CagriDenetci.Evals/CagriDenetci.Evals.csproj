@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CagriDenetci.Core\CagriDenetci.Core.csproj" />
+    <ProjectReference Include="..\..\src\CagriDenetci.Infrastructure\CagriDenetci.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

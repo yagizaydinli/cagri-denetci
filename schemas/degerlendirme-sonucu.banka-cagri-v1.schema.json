@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cagri-denetci.local/schemas/degerlendirme-sonucu.banka-cagri-v1.schema.json",
+  "title": "DegerlendirmeSonucu",
+  "description": "Banka çağrı merkezi değerlendirmesi, rubrik banka-cagri-v1. Bu şema LLM'e 'strict' structured output olarak verilir; bu yüzden yalnızca strict modun desteklediği anahtar kelimeler kullanılır (type, enum, required, additionalProperties:false, $defs/$ref). Uzunluk ve kanıt sayısı gibi ek kurallar kodda (SonucDogrulayici) denetlenir.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rubrikSurumu", "kriterler", "ozet"],
+  "properties": {
+    "rubrikSurumu": {
+      "type": "string",
+      "enum": ["banka-cagri-v1"]
+    },
+    "kriterler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "karsilama",
+        "kvkk_aydinlatma",
+        "kimlik_dogrulama",
+        "hassas_veri_talebi",
+        "dogru_bilgi",
+        "yaniltici_satis",
+        "sikayet_yonetimi",
+        "uslup_empati",
+        "kapanis"
+      ],
+      "properties": {
+        "karsilama": { "$ref": "#/$defs/kriterSonucu" },
+        "kvkk_aydinlatma": { "$ref": "#/$defs/kriterSonucu" },
+        "kimlik_dogrulama": { "$ref": "#/$defs/kriterSonucu" },
+        "hassas_veri_talebi": { "$ref": "#/$defs/kriterSonucu" },
+        "dogru_bilgi": { "$ref": "#/$defs/kriterSonucu" },
+        "yaniltici_satis": { "$ref": "#/$defs/kriterSonucu" },
+        "sikayet_yonetimi": { "$ref": "#/$defs/kriterSonucu" },
+        "uslup_empati": { "$ref": "#/$defs/kriterSonucu" },
+        "kapanis": { "$ref": "#/$defs/kriterSonucu" }
+      }
+    },
+    "ozet": {
+      "type": "string",
+      "description": "Çağrının 1-3 cümlelik genel değerlendirmesi."
+    }
+  },
+  "$defs": {
+    "kriterSonucu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gerekce", "kanitlar", "durum"],
+      "properties": {
+        "gerekce": {
+          "type": "string",
+          "description": "Kararın kısa gerekçesi. Karardan ÖNCE yazılır."
+        },
+        "kanitlar": {
+          "type": "array",
+          "description": "Kararı destekleyen birebir alıntılar. 'ihlal' kararında en az bir kanıt zorunlu.",
+          "items": { "$ref": "#/$defs/kanit" }
+        },
+        "durum": {
+          "type": "string",
+          "enum": ["uygun", "ihlal", "uygulanamaz"]
+        }
+      }
+    },
+    "kanit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segmentId", "alinti"],
+      "properties": {
+        "segmentId": {
+          "type": "integer",
+          "description": "Alıntının geçtiği transkript segmentinin numarası."
+        },
+        "alinti": {
+          "type": "string",
+          "description": "Segmentten kelimesi kelimesine alınmış kısa parça."
+        }
+      }
+    }
+  }
+}

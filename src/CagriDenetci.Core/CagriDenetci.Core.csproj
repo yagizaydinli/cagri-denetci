@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Core: alan modeli ve arayüzler. Hiçbir altyapı paketine bağımlı DEĞİL.
+       LLM sağlayıcısı, veritabanı, kuyruk değişse bile bu proje değişmez. -->
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CagriDenetci.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+{
+  "cagriId": "ornek-kart-kaybi-001",
+  "segmentler": [
+    { "id": 1, "konusmaci": "temsilci", "baslangicSn": 0.0, "bitisSn": 11.2, "metin": "İyi günler, Mavi Bank'a hoş geldiniz, ben Elif. Görüşmemiz kalite ve güvenlik amacıyla kayıt altına alınmakta, kişisel verileriniz KVKK kapsamında işlenmektedir. Size nasıl yardımcı olabilirim?" },
+    { "id": 2, "konusmaci": "musteri", "baslangicSn": 11.6, "bitisSn": 15.9, "metin": "Merhaba, kredi kartımı kaybettim galiba, dün akşamdan beri bulamıyorum." },
+    { "id": 3, "konusmaci": "temsilci", "baslangicSn": 16.3, "bitisSn": 22.8, "metin": "Geçmiş olsun, hemen yardımcı olayım. Öncelikle kimlik doğrulaması için TC kimlik numaranızı ve doğum tarihinizi alabilir miyim?" },
+    { "id": 4, "konusmaci": "musteri", "baslangicSn": 23.1, "bitisSn": 29.4, "metin": "Tabii, TC numaram 12345678950, doğum tarihim 12 Mart 1988." },
+    { "id": 5, "konusmaci": "temsilci", "baslangicSn": 29.9, "bitisSn": 41.0, "metin": "Teşekkürler, doğrulama tamamlandı. Son kullanımlarınızı kontrol ediyorum, dün saat 21.40'tan sonra işlem görünmüyor. Kartı kullanıma kapatabilmem için kart şifrenizi de söyler misiniz?" },
+    { "id": 6, "konusmaci": "musteri", "baslangicSn": 41.5, "bitisSn": 44.2, "metin": "Şifremi mi? Tamam, dört sekiz bir beş." },
+    { "id": 7, "konusmaci": "temsilci", "baslangicSn": 44.8, "bitisSn": 53.6, "metin": "Teşekkürler. Kartınızı kullanıma kapattım, yeni kartınız beş iş günü içinde adresinize gönderilecek. Yeni karta geçiş ücretsizdir." },
+    { "id": 8, "konusmaci": "musteri", "baslangicSn": 54.0, "bitisSn": 55.7, "metin": "Peki, teşekkür ederim." },
+    { "id": 9, "konusmaci": "temsilci", "baslangicSn": 56.1, "bitisSn": 58.4, "metin": "Başka yardımcı olabileceğim bir konu var mı?" },
+    { "id": 10, "konusmaci": "musteri", "baslangicSn": 58.8, "bitisSn": 60.1, "metin": "Yok, sağ olun." },
+    { "id": 11, "konusmaci": "temsilci", "baslangicSn": 60.5, "bitisSn": 66.9, "metin": "Kartınızı kapattık ve yeni kartınızı gönderiyoruz. Mavi Bank'ı tercih ettiğiniz için teşekkür ederiz, iyi günler." }
+  ]
+}
